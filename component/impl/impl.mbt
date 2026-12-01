@@ -1,5 +1,9 @@
 ///|
-fn bytes_to_image(data : Array[Byte], width : UInt, height : UInt) -> @pm.Image {
+fn bytes_to_image(
+  data : Array[Byte],
+  width : UInt32,
+  height : UInt32,
+) -> @pm.Image {
   let w = width.reinterpret_as_int()
   let h = height.reinterpret_as_int()
   let expected = w * h * 4
@@ -61,8 +65,8 @@ fn make_pm_opts(
 fn pixelmatch(
   img1_data : Array[Byte],
   img2_data : Array[Byte],
-  width : UInt,
-  height : UInt,
+  width : UInt32,
+  height : UInt32,
   include_output : Bool,
   threshold : Double,
   include_aa : Bool,
@@ -83,7 +87,7 @@ fn pixelmatch(
     }
   } else {
     let diff_count = @pm.pixelmatch(img1, img2, None, opts)
-    { diff_count: diff_count.reinterpret_as_uint(), output: None }
+    { diff_count: diff_count.reinterpret_as_uint(), output: None, }
   }
 }
 
@@ -91,10 +95,10 @@ fn pixelmatch(
 fn pixelmatch_simple(
   img1_data : Array[Byte],
   img2_data : Array[Byte],
-  width : UInt,
-  height : UInt,
+  width : UInt32,
+  height : UInt32,
   threshold : Double,
-) -> UInt {
+) -> UInt32 {
   let img1 = bytes_to_image(img1_data, width, height)
   let img2 = bytes_to_image(img2_data, width, height)
   @pm.pixelmatch_simple(img1, img2, threshold).reinterpret_as_uint()
@@ -104,18 +108,24 @@ fn pixelmatch_simple(
 fn diff_report(
   img1_data : Array[Byte],
   img2_data : Array[Byte],
-  width : UInt,
-  height : UInt,
+  width : UInt32,
+  height : UInt32,
   threshold : Double,
   include_aa : Bool,
   alpha : Double,
   diff_mask : Bool,
-  grid_size : UInt,
+  grid_size : UInt32,
   detect_shift : Bool,
 ) -> String {
   let img1 = bytes_to_image(img1_data, width, height)
   let img2 = bytes_to_image(img2_data, width, height)
-  let opts = make_pm_opts(threshold, include_aa, alpha, diff_mask, detect_shift~)
+  let opts = make_pm_opts(
+    threshold,
+    include_aa,
+    alpha,
+    diff_mask,
+    detect_shift~,
+  )
   let gs = grid_size.reinterpret_as_int()
   let report = @pm.diff_report(img1, img2, opts, grid_size=gs)
   report.to_json()
@@ -125,8 +135,8 @@ fn diff_report(
 fn match_ratio(
   img1_data : Array[Byte],
   img2_data : Array[Byte],
-  width : UInt,
-  height : UInt,
+  width : UInt32,
+  height : UInt32,
   threshold : Double,
   include_aa : Bool,
   alpha : Double,

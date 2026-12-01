@@ -5,7 +5,7 @@ import { dirname, join } from "path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
-const buildDir = join(root, "_build/js/release/build/src");
+const buildDir = join(root, "../_build/js/release/build/pixelmatch-js/src");
 
 // Copy the MoonBit-generated JS file
 copyFileSync(join(buildDir, "src.js"), join(root, "dist/pixelmatch.gen.js"));
