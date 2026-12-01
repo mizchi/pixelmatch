@@ -37,7 +37,7 @@ pub fn wasmExportDiffReport(
   detect_shift : Int32,
 ) -> Int32 {
   let img1_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img1_data_len)
+    let arr : Array[Byte] = Array(capacity=img1_data_len)
     for i = 0; i < img1_data_len; i = i + 1 {
       let elem_ptr = img1_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -45,7 +45,7 @@ pub fn wasmExportDiffReport(
     arr
   }
   let img2_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img2_data_len)
+    let arr : Array[Byte] = Array(capacity=img2_data_len)
     for i = 0; i < img2_data_len; i = i + 1 {
       let elem_ptr = img2_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -86,7 +86,7 @@ pub fn wasmExportMatchRatio(
   diff_mask : Int32,
 ) -> Double {
   let img1_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img1_data_len)
+    let arr : Array[Byte] = Array(capacity=img1_data_len)
     for i = 0; i < img1_data_len; i = i + 1 {
       let elem_ptr = img1_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -94,7 +94,7 @@ pub fn wasmExportMatchRatio(
     arr
   }
   let img2_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img2_data_len)
+    let arr : Array[Byte] = Array(capacity=img2_data_len)
     for i = 0; i < img2_data_len; i = i + 1 {
       let elem_ptr = img2_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -129,7 +129,7 @@ pub fn wasmExportPixelmatch(
   diff_mask : Int32,
 ) -> Int32 {
   let img1_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img1_data_len)
+    let arr : Array[Byte] = Array(capacity=img1_data_len)
     for i = 0; i < img1_data_len; i = i + 1 {
       let elem_ptr = img1_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -137,7 +137,7 @@ pub fn wasmExportPixelmatch(
     arr
   }
   let img2_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img2_data_len)
+    let arr : Array[Byte] = Array(capacity=img2_data_len)
     for i = 0; i < img2_data_len; i = i + 1 {
       let elem_ptr = img2_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -188,7 +188,7 @@ pub fn wasmExportPixelmatchSimple(
   threshold : Double,
 ) -> Int32 {
   let img1_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img1_data_len)
+    let arr : Array[Byte] = Array(capacity=img1_data_len)
     for i = 0; i < img1_data_len; i = i + 1 {
       let elem_ptr = img1_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))
@@ -196,7 +196,7 @@ pub fn wasmExportPixelmatchSimple(
     arr
   }
   let img2_data : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=img2_data_len)
+    let arr : Array[Byte] = Array(capacity=img2_data_len)
     for i = 0; i < img2_data_len; i = i + 1 {
       let elem_ptr = img2_data_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))

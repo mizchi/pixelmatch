@@ -15,7 +15,7 @@ fn bytes_to_image(
       data.length().to_string(),
     )
   }
-  let pixels : Array[@pm.Color] = Array::new(capacity=w * h)
+  let pixels : Array[@pm.Color] = Array(capacity=w * h)
   let mut i = 0
   while i + 3 < data.length() {
     pixels.push(
@@ -34,7 +34,7 @@ fn bytes_to_image(
 ///|
 fn image_to_bytes(img : @pm.Image) -> Array[Byte] {
   let len = img.data.length()
-  let data : Array[Byte] = Array::new(capacity=len)
+  let data : Array[Byte] = Array(capacity=len)
   for i in 0..<len {
     data.push(img.data[i].to_byte())
   }
