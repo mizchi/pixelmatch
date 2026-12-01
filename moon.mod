@@ -3,8 +3,8 @@ name = "mizchi/pixelmatch"
 version = "0.6.2"
 
 import {
-  "mizchi/image@0.4.3",
-  "mizchi/zlib@0.4.10",
+  "mizchi/image@0.5.0",
+  "mizchi/zlib@0.4.12",
 }
 
 readme = "README.md"
@@ -18,3 +18,7 @@ keywords = [ "image", "comparison", "diff", "testing" ]
 description = "Fast pixel-level image comparison library for MoonBit/WASM"
 
 source = "src"
+
+options(
+  "--moonbit-unstable-prebuild": "scripts/native-link.mbtx",
+)

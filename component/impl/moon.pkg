@@ -1,0 +1,10 @@
+import {
+  "pixelmatch-component/gen/cabi",
+  "mizchi/pixelmatch" @pm,
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "wasm": { "export-memory-name": "memory", "heap-start-address": 16 } },
+)

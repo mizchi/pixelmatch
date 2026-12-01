@@ -1,5 +1,4 @@
-wasm := "_build/wasm/release/build/impl/impl.wasm"
-wasm_fixed := "_build/wasm/release/build/impl/impl.fixed.wasm"
+wasm := "../_build/wasm/release/build/pixelmatch-component/impl/impl.wasm"
 out := "pixelmatch-component.wasm"
 
 default:
@@ -9,19 +8,18 @@ generate:
     cd {{justfile_directory()}} && moon-component generate wit --out-dir . --no-impl
 
 build-wasm:
-    cd {{justfile_directory()}} && moon build --target wasm --release
-
-# Fix MoonBit WASM codegen bug (FixedArray.op_set stack issue)
-fix-wasm: build-wasm
-    cd {{justfile_directory()}} && python3 scripts/fix-wasm-codegen.py {{wasm}} {{wasm_fixed}}
+    cd {{justfile_directory()}} && moon build --target wasm --release impl
 
 # Build WASM component (embed WIT + create component)
-build: fix-wasm
-    cd {{justfile_directory()}} && wasm-tools component embed wit {{wasm_fixed}} -o _build/impl.embedded.wasm
-    cd {{justfile_directory()}} && wasm-tools component new _build/impl.embedded.wasm -o {{out}}
+build: build-wasm
+    wasm-tools validate {{wasm}}
+    mkdir -p _build
+    wasm-tools component embed wit {{wasm}} -o _build/impl.embedded.wasm
+    wasm-tools component new _build/impl.embedded.wasm -o {{out}}
+    wasm-tools validate {{out}}
 
 transpile: build
-    npx jco transpile {{out}} -o test/gen
+    npm exec --yes --package=@bytecodealliance/jco@1.15.4 -- jco transpile {{out}} -o test/gen
 
 test: transpile
     node test/test.mjs

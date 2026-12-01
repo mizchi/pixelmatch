@@ -1,9 +1,9 @@
 ///|
 /// Convert JS Uint8Array (as FixedArray[Int]) to pixelmatch Image
 fn to_image(
-  data : FixedArray[Int],
-  width : Int,
-  height : Int,
+  data : FixedArray[Int32],
+  width : Int32,
+  height : Int32,
 ) -> @pm.Image {
   let expected = width * height * 4
   if data.length() != expected {
@@ -18,17 +18,18 @@ fn to_image(
       data.length().to_string(),
     )
   }
-  { width, height, data }
+  { width, height, data, }
 }
 
 ///|
 /// pixelmatch with full options, returns JSON string
 /// JS wrapper will parse the result
+#export_name("pixelmatch_js")
 pub fn pixelmatch_js(
-  img1_data : FixedArray[Int],
-  img2_data : FixedArray[Int],
-  width : Int,
-  height : Int,
+  img1_data : FixedArray[Int32],
+  img2_data : FixedArray[Int32],
+  width : Int32,
+  height : Int32,
   include_output : Bool,
   threshold : Double,
   include_aa : Bool,
@@ -68,13 +69,14 @@ pub fn pixelmatch_js(
 
 ///|
 /// Simple pixelmatch - returns diff count directly
+#export_name("pixelmatch_simple_js")
 pub fn pixelmatch_simple_js(
-  img1_data : FixedArray[Int],
-  img2_data : FixedArray[Int],
-  width : Int,
-  height : Int,
+  img1_data : FixedArray[Int32],
+  img2_data : FixedArray[Int32],
+  width : Int32,
+  height : Int32,
   threshold : Double,
-) -> Int {
+) -> Int32 {
   let img1 = to_image(img1_data, width, height)
   let img2 = to_image(img2_data, width, height)
   @pm.pixelmatch_simple(img1, img2, threshold)
@@ -82,11 +84,12 @@ pub fn pixelmatch_simple_js(
 
 ///|
 /// Match ratio - returns similarity score
+#export_name("match_ratio_js")
 pub fn match_ratio_js(
-  img1_data : FixedArray[Int],
-  img2_data : FixedArray[Int],
-  width : Int,
-  height : Int,
+  img1_data : FixedArray[Int32],
+  img2_data : FixedArray[Int32],
+  width : Int32,
+  height : Int32,
   threshold : Double,
   include_aa : Bool,
   alpha : Double,
@@ -109,16 +112,17 @@ pub fn match_ratio_js(
 
 ///|
 /// Diff report - returns JSON string
+#export_name("diff_report_js")
 pub fn diff_report_js(
-  img1_data : FixedArray[Int],
-  img2_data : FixedArray[Int],
-  width : Int,
-  height : Int,
+  img1_data : FixedArray[Int32],
+  img2_data : FixedArray[Int32],
+  width : Int32,
+  height : Int32,
   threshold : Double,
   include_aa : Bool,
   alpha : Double,
   diff_mask : Bool,
-  grid_size : Int,
+  grid_size : Int32,
   detect_shift : Bool,
 ) -> String {
   let img1 = to_image(img1_data, width, height)
@@ -135,9 +139,4 @@ pub fn diff_report_js(
   }
   let report = @pm.diff_report(img1, img2, opts, grid_size~)
   report.to_json()
-}
-
-///|
-fn main {
-  ()
 }

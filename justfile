@@ -51,7 +51,7 @@ release-check: fmt info check test
 
 # Build npm package (@mizchi/pixelmatch)
 build-npm:
-    cd npm && moon build --target js --release && node scripts/bundle.js
+    cd npm && npm run build
 
 # Test npm package
 test-npm: build-npm

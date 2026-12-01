@@ -2,13 +2,13 @@
 package "pixelmatch-js/src"
 
 // Values
-pub fn diff_report_js(FixedArray[Int], FixedArray[Int], Int, Int, Double, Bool, Double, Bool, Int, Bool) -> String
+pub fn diff_report_js(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Double, Bool, Double, Bool, Int32, Bool) -> String
 
-pub fn match_ratio_js(FixedArray[Int], FixedArray[Int], Int, Int, Double, Bool, Double, Bool) -> Double
+pub fn match_ratio_js(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Double, Bool, Double, Bool) -> Double
 
-pub fn pixelmatch_js(FixedArray[Int], FixedArray[Int], Int, Int, Bool, Double, Bool, Double, Bool) -> String
+pub fn pixelmatch_js(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Bool, Double, Bool, Double, Bool) -> String
 
-pub fn pixelmatch_simple_js(FixedArray[Int], FixedArray[Int], Int, Int, Double) -> Int
+pub fn pixelmatch_simple_js(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Double) -> Int32
 
 // Errors
 
@@ -17,4 +17,3 @@ pub fn pixelmatch_simple_js(FixedArray[Int], FixedArray[Int], Int, Int, Double) 
 // Type aliases
 
 // Traits
-
